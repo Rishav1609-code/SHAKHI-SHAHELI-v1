@@ -1,0 +1,18 @@
+export const ASSETS = {
+  heroSareePalace: '/src/assets/images/hero_saree_palace_1795234149581.jpg',
+  heroHandloomZari: '/src/assets/images/hero_handloom_zari_1795234150740.jpg',
+  heroKundanJewellery: '/src/assets/images/hero_kundan_jewellery_1795234150750.jpg',
+  heroFestiveChanderi: '/src/assets/images/hero_festive_chanderi_1795234149539.jpg',
+  catBanarasiSarees: '/src/assets/images/cat_banarasi_sarees_1795234150558.jpg',
+  catApparelAccessories: '/src/assets/images/cat_apparel_accessories_1795234151015.jpg',
+  catHeritageJewellery: '/src/assets/images/cat_heritage_jewellery_1795234150863.jpg',
+  catArtDecor: '/src/assets/images/cat_art_decor_1795234151110.jpg',
+  catHomeLinen: '/src/assets/images/cat_home_linen_1795234151520.jpg',
+  catBridalFestive: '/src/assets/images/cat_bridal_festive_1795234151012.jpg',
+  collabArtisanStudio: '/src/assets/images/collab_artisan_studio_1795234150202.jpg',
+  studioTableRunner: '/src/assets/images/craft_table_runner_1795203768403.jpg',
+  studioWallTextile: '/src/assets/images/craft_sujuni_wallart_1795203768424.jpg',
+  studioCushion: '/src/assets/images/craft_madhubani_cushion_1795203769186.jpg',
+  studioGallery: '/src/assets/images/exhibition_gallery_space_1795203767414.jpg',
+  studioHands: '/src/assets/images/brand_story_hands_1795203768497.jpg',
+} as const;
