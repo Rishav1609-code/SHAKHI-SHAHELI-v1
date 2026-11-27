@@ -5,6 +5,7 @@ import { CATEGORY_LABELS, COLLECTION_TILES, CRAFT_REGIONS, PRODUCTS } from '../d
 import type { CategorySlug, CraftSlug, SortOption } from '../types';
 import { filterAndSortProducts } from '../utils/storeLogic';
 import { ProductCard } from '../components/ProductCard';
+import { RevealSection } from '../components/RevealSection';
 
 interface ShopPageProps {
   initialCategory?: CategorySlug | 'all';
@@ -197,8 +198,13 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:gap-x-8 lg:gap-y-14">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {products.map((product, idx) => (
+              <RevealSection
+                key={product.id}
+                delayClass={idx % 3 === 1 ? 'delay-100' : idx % 3 === 2 ? 'delay-200' : ''}
+              >
+                <ProductCard product={product} />
+              </RevealSection>
             ))}
           </div>
         )}

@@ -4,6 +4,7 @@ import { useStore } from '../context/StoreContext';
 import { CRAFT_REGIONS, PRODUCTS } from '../data/catalog';
 import type { CraftSlug } from '../types';
 import { ProductCard } from '../components/ProductCard';
+import { RevealSection } from '../components/RevealSection';
 import { SmartImage } from '../components/SmartImage';
 
 interface CraftMapPageProps {
@@ -172,7 +173,7 @@ export const CraftMapPage: React.FC<CraftMapPageProps> = ({ initialCraft }) => {
               </div>
             </div>
 
-            <div>
+            <RevealSection>
               <p className="font-eyebrow text-[11px] text-[#C59B27] mb-5">
                 CREATIONS FROM THIS LINEAGE
               </p>
@@ -181,7 +182,7 @@ export const CraftMapPage: React.FC<CraftMapPageProps> = ({ initialCraft }) => {
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
-            </div>
+            </RevealSection>
           </div>
         </div>
       </section>

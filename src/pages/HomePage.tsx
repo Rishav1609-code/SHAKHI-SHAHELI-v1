@@ -3,6 +3,7 @@ import { ArrowRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { ASSETS } from '../data/assets';
 import { COLLECTION_TILES, HERO_SLIDES } from '../data/catalog';
+import { RevealSection } from '../components/RevealSection';
 import { SmartImage } from '../components/SmartImage';
 
 /**
@@ -227,7 +228,7 @@ export const HomePage: React.FC = () => {
         className="bg-[#FAF8F5] dark:bg-[#141210] py-20 sm:py-24 lg:py-32"
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <RevealSection className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
             <p className="font-eyebrow text-[11px] sm:text-xs text-[#C59B27] mb-3">FEATURED</p>
             <h2
               id="explore-collection-heading"
@@ -235,46 +236,50 @@ export const HomePage: React.FC = () => {
             >
               Explore our Collection
             </h2>
-          </div>
+          </RevealSection>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-            {COLLECTION_TILES.map((tile) => (
-              <button
+            {COLLECTION_TILES.map((tile, idx) => (
+              <RevealSection
                 key={tile.slug}
-                type="button"
-                onClick={() => navigate({ page: 'shop', category: tile.slug })}
-                className="group text-left flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27]"
+                delayClass={idx % 3 === 1 ? 'delay-100' : idx % 3 === 2 ? 'delay-200' : ''}
               >
-                <div className="aspect-[3/4] w-full overflow-hidden bg-[#EFEAE2] dark:bg-[#1C1917]">
-                  <SmartImage
-                    src={tile.image}
-                    alt={tile.title}
-                    fallbackTitle={tile.title}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-luxury group-hover:scale-[1.04]"
-                  />
-                </div>
-                <div className="pt-4 sm:pt-5">
-                  <h3 className="font-display font-normal text-[19px] sm:text-[24px] lg:text-[26px] leading-snug text-[#1A1816] dark:text-[#FAF8F5] group-hover:text-[#9E7B1E] dark:group-hover:text-[#D4AF37] transition-colors duration-300">
-                    {tile.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#6B645C] dark:text-[#B3AAA0] mt-1">
-                    {tile.subtitle}
-                  </p>
-                </div>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => navigate({ page: 'shop', category: tile.slug })}
+                  className="group w-full text-left flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27]"
+                >
+                  <div className="aspect-[3/4] w-full overflow-hidden bg-[#EFEAE2] dark:bg-[#1C1917]">
+                    <SmartImage
+                      src={tile.image}
+                      alt={tile.title}
+                      fallbackTitle={tile.title}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-luxury group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="pt-4 sm:pt-5">
+                    <h3 className="font-display font-normal text-[19px] sm:text-[24px] lg:text-[26px] leading-snug text-[#1A1816] dark:text-[#FAF8F5] group-hover:text-[#9E7B1E] dark:group-hover:text-[#D4AF37] transition-colors duration-300">
+                      {tile.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#6B645C] dark:text-[#B3AAA0] mt-1">
+                      {tile.subtitle}
+                    </p>
+                  </div>
+                </button>
+              </RevealSection>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 4 — Exclusive Artisan & Designer Collaborations Feature */}
+      {/* SECTION 3 — Exclusive Artisan & Designer Collaborations Feature */}
       <section
         aria-labelledby="collaborations-heading"
         className="bg-[#FFFFFF] dark:bg-[#1C1917] border-t border-[#E8E2D9] dark:border-[#2E2924]"
       >
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-stretch">
           {/* Left 50%: Framed Editorial Portrait */}
-          <div className="p-5 sm:p-10 lg:p-14 bg-[#FAF8F5] dark:bg-[#141210] flex items-center justify-center">
+          <RevealSection className="p-5 sm:p-10 lg:p-14 bg-[#FAF8F5] dark:bg-[#141210] flex items-center justify-center">
             <div className="w-full aspect-[3/4] lg:aspect-auto lg:h-full lg:min-h-[600px] overflow-hidden bg-[#EFEAE2] dark:bg-[#1C1917]">
               <SmartImage
                 src={ASSETS.collabArtisanStudio}
@@ -282,10 +287,13 @@ export const HomePage: React.FC = () => {
                 className="w-full h-full object-cover"
               />
             </div>
-          </div>
+          </RevealSection>
 
           {/* Right 50%: Ivory Storytelling Block */}
-          <div className="bg-[#FAF8F5] dark:bg-[#141210] lg:bg-[#FFFFFF] lg:dark:bg-[#1C1917] px-6 sm:px-12 lg:px-20 py-14 sm:py-20 lg:py-28 flex flex-col justify-center">
+          <RevealSection
+            delayClass="delay-150"
+            className="bg-[#FAF8F5] dark:bg-[#141210] lg:bg-[#FFFFFF] lg:dark:bg-[#1C1917] px-6 sm:px-12 lg:px-20 py-14 sm:py-20 lg:py-28 flex flex-col justify-center"
+          >
             <div className="max-w-lg">
               <p className="font-eyebrow text-[11px] sm:text-xs text-[#C59B27] mb-4">
                 EXCLUSIVE
@@ -310,7 +318,7 @@ export const HomePage: React.FC = () => {
                 </button>
               </div>
             </div>
-          </div>
+          </RevealSection>
         </div>
       </section>
     </div>

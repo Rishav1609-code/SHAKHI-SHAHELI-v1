@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Check, Send, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { SakhiEmblem } from './CraftMotifs';
+import { SakhiEmblem, SakhiWordmark } from './CraftMotifs';
+import { RevealSection } from './RevealSection';
 
 export const Footer: React.FC = () => {
   const { navigate, isConciergeOpen, setConciergeOpen, showToast } = useStore();
@@ -20,20 +21,19 @@ export const Footer: React.FC = () => {
   return (
     <>
       <footer className="bg-[#FAF8F5] dark:bg-[#141210] text-[#1A1816] dark:text-[#FAF8F5] border-t border-[#E8E2D9] dark:border-[#2E2924]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 pt-16 sm:pt-20 pb-12">
-          {/* Brand Emblem + Wordmark + Tagline */}
+        <RevealSection className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 pt-16 sm:pt-20 pb-12">
+          {/* Brand Emblem + Calligraphic Wordmark + Tagline */}
           <div className="flex flex-col items-center text-center pb-14 border-b border-[#E8E2D9] dark:border-[#2E2924]">
             <button
               type="button"
               onClick={() => navigate({ page: 'home' })}
-              className="flex flex-col items-center gap-3 text-[#C59B27] dark:text-[#D4AF37] cursor-pointer group"
+              aria-label="Sakhi Saheli home"
+              className="flex flex-col items-center gap-3.5 text-[#C59B27] dark:text-[#D4AF37] cursor-pointer group"
             >
-              <SakhiEmblem className="w-9 h-9 transition-transform duration-500 ease-luxury group-hover:scale-105" />
-              <span className="font-display text-2xl sm:text-3xl tracking-[0.26em] uppercase">
-                SAKHI SAHELI
-              </span>
+              <SakhiEmblem className="w-24 h-24 sm:w-28 sm:h-28 transition-transform duration-500 ease-luxury group-hover:scale-105" />
+              <SakhiWordmark className="h-8 sm:h-10 w-auto" />
             </button>
-            <p className="font-display italic text-lg sm:text-xl text-[#6B645C] dark:text-[#B3AAA0] mt-2">
+            <p className="font-display italic text-lg sm:text-xl text-[#6B645C] dark:text-[#B3AAA0] mt-3">
               The Heart &amp; Craft of India
             </p>
           </div>
@@ -191,7 +191,7 @@ export const Footer: React.FC = () => {
               © 2026 Sakhi Saheli / All rights reserved
             </p>
           </div>
-        </div>
+        </RevealSection>
       </footer>
 
       {/* Floating Bottom-Right WhatsApp Concierge Badge */}

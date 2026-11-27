@@ -4,6 +4,7 @@ import { useStore } from '../context/StoreContext';
 import { ASSETS } from '../data/assets';
 import { COLLABORATIONS } from '../data/catalog';
 import { HairlineDiamondDivider } from '../components/CraftMotifs';
+import { RevealSection } from '../components/RevealSection';
 import { SmartImage } from '../components/SmartImage';
 
 export const CollaborationsPage: React.FC = () => {
@@ -27,7 +28,8 @@ export const CollaborationsPage: React.FC = () => {
 
       <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 py-16 space-y-20">
         {COLLABORATIONS.map((collab, idx) => (
-          <article
+          <RevealSection
+            as="article"
             key={collab.id}
             className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
           >
@@ -64,7 +66,7 @@ export const CollaborationsPage: React.FC = () => {
                 </button>
               </div>
             </div>
-          </article>
+          </RevealSection>
         ))}
       </section>
     </div>
@@ -224,7 +226,7 @@ export const AboutPage: React.FC = () => {
           />
         </div>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-[#E8E2D9] dark:border-[#2E2924] pt-14">
+        <RevealSection className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-[#E8E2D9] dark:border-[#2E2924] pt-14">
           <div>
             <p className="font-eyebrow text-[11px] text-[#C59B27] mb-3">01 · PATRONAGE</p>
             <h2 className="font-display text-2xl sm:text-3xl mb-3">Direct Guild Partnerships</h2>
@@ -246,7 +248,7 @@ export const AboutPage: React.FC = () => {
               Rejecting seasonal excess, each piece is created to be draped, lived with, and passed across generations as an enduring witness to Indian craft.
             </p>
           </div>
-        </div>
+        </RevealSection>
 
         <div className="mt-16 text-center">
           <button

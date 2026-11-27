@@ -4,6 +4,7 @@ import { useStore } from '../context/StoreContext';
 import { PRODUCTS } from '../data/catalog';
 import { formatINR, getUnitPrice } from '../utils/storeLogic';
 import { ProductCard } from '../components/ProductCard';
+import { RevealSection } from '../components/RevealSection';
 import { SmartImage } from '../components/SmartImage';
 
 interface ProductDetailPageProps {
@@ -205,7 +206,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug }) =>
         </div>
 
         {/* Related Creations */}
-        <section className="mt-24 pt-16 border-t border-[#E8E2D9] dark:border-[#2E2924]">
+        <RevealSection as="section" className="mt-24 pt-16 border-t border-[#E8E2D9] dark:border-[#2E2924]">
           <div className="text-center mb-12">
             <p className="font-eyebrow text-[11px] text-[#C59B27] mb-2">CURATED COMPANIONS</p>
             <h2 className="font-display font-normal text-3xl sm:text-4xl text-[#1A1816] dark:text-[#FAF8F5]">
@@ -217,7 +218,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug }) =>
               <ProductCard key={item.id} product={item} />
             ))}
           </div>
-        </section>
+        </RevealSection>
       </div>
     </div>
   );

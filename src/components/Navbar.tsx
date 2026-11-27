@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
   ChevronRight,
   Heart,
@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import type { RouteState } from '../types';
-import { SakhiEmblem } from './CraftMotifs';
+import { SakhiEmblem, SakhiWordmark } from './CraftMotifs';
 
 const DRAWER_PRIMARY_ITEMS: Array<{ label: string; subtitle: string; route: RouteState }> = [
   {
@@ -57,7 +57,6 @@ const DRAWER_SECONDARY_ITEMS: Array<{ label: string; route: RouteState }> = [
 
 export const Navbar: React.FC = () => {
   const {
-    route,
     navigate,
     theme,
     toggleTheme,
@@ -69,15 +68,6 @@ export const Navbar: React.FC = () => {
     setCartOpen,
   } = useStore();
 
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   useEffect(() => {
     if (!isNavDrawerOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -87,24 +77,15 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [isNavDrawerOpen, setNavDrawerOpen]);
 
-  const overHero = route.page === 'home' && !scrolled;
-
-  const headerTone = overHero
-    ? 'bg-[#1A1816]/42 backdrop-blur-md border-white/15 text-[#FAF8F5]'
-    : 'bg-[#FAF8F5]/95 dark:bg-[#141210]/95 backdrop-blur-md border-[#E8E2D9] dark:border-[#2E2924] text-[#1A1816] dark:text-[#FAF8F5]';
-
-  const brandGoldTone = overHero
-    ? 'text-[#E6C55A]'
-    : 'text-[#C59B27] dark:text-[#D4AF37]';
-
-  const subtleHover = overHero
-    ? 'hover:text-[#E6C55A]'
-    : 'hover:text-[#9E7B1E] dark:hover:text-[#D4AF37]';
+  const headerTone =
+    'bg-[#1A1816]/65 backdrop-blur-md border-white/15 text-[#FAF8F5] shadow-[0_4px_24px_rgba(26,24,22,0.16)]';
+  const brandGoldTone = 'text-[#E6C55A]';
+  const subtleHover = 'hover:text-[#E6C55A]';
 
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 h-16 lg:h-20 border-b transition-all duration-500 ease-luxury ${headerTone}`}
+        className={`fixed top-0 inset-x-0 z-40 h-16 lg:h-20 border-b transition-colors duration-300 ease-luxury ${headerTone}`}
       >
         <div className="max-w-[1440px] mx-auto h-full px-4 sm:px-6 lg:px-10 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
           {/* Left Zone */}
@@ -156,17 +137,15 @@ export const Navbar: React.FC = () => {
             </nav>
           </div>
 
-          {/* Center Zone: Geometric Lotus Emblem + SAKHI SAHELI in Burnished Antique Gold */}
+          {/* Center Zone: Jharokha Arch Sakhis Crest + Calligraphic SAKHI SAHELI Wordmark */}
           <button
             type="button"
             onClick={() => navigate({ page: 'home' })}
             aria-label="Sakhi Saheli home"
-            className={`flex items-center justify-center gap-2 sm:gap-2.5 ${brandGoldTone} cursor-pointer whitespace-nowrap shrink-0 group transition-colors duration-300`}
+            className={`flex items-center justify-center gap-1.5 sm:gap-2.5 lg:gap-3 ${brandGoldTone} cursor-pointer whitespace-nowrap shrink-0 group transition-colors duration-300`}
           >
-            <SakhiEmblem className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 transition-transform duration-500 ease-luxury group-hover:scale-105" />
-            <span className="font-display text-[17px] sm:text-[21px] lg:text-[23px] font-medium tracking-[0.2em] sm:tracking-[0.24em] uppercase leading-none">
-              SAKHI SAHELI
-            </span>
+            <SakhiEmblem className="w-7 h-7 sm:w-9 sm:h-9 lg:w-11 lg:h-11 shrink-0 transition-transform duration-500 ease-luxury group-hover:scale-105" />
+            <SakhiWordmark className="h-[19px] sm:h-[25px] lg:h-[29px] w-auto shrink-0" />
           </button>
 
           {/* Right Zone */}
@@ -253,8 +232,8 @@ export const Navbar: React.FC = () => {
         >
           <div className="h-16 lg:h-20 px-6 sm:px-8 border-b border-[#E8E2D9] dark:border-[#2E2924] flex items-center justify-between">
             <div className="flex items-center gap-2.5 text-[#C59B27] dark:text-[#D4AF37]">
-              <SakhiEmblem className="w-6 h-6" />
-              <span className="font-display text-lg tracking-[0.22em] uppercase">SAKHI SAHELI</span>
+              <SakhiEmblem className="w-9 h-9 shrink-0" />
+              <SakhiWordmark className="h-6 w-auto" />
             </div>
             <button
               type="button"
